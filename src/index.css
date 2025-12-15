@@ -1,0 +1,53 @@
+/* =========================================
+   KLACK THEME - CREAM & BLACK DESIGN
+   Clean, minimal, professional styling
+   ========================================= */
+
+:root {
+  /* Core Palette - The "Klack" Look */
+  --bg-cream: #FDFBF7;       /* Main background */
+  --bg-card-white: #FFFFFF;  /* Card background */
+  --text-black: #1A1A1A;     /* Primary text */
+  --text-grey: #666666;      /* Secondary text */
+  --border-subtle: #E5E5E5;  /* Subtle borders */
+  --btn-black: #000000;      /* Button background */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-cream) !important;
+  color: var(--text-black) !important;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom scrollbar - Klack style */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-grey);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-black);
+}
