@@ -23,7 +23,7 @@ const MyTickets = () => {
         setError(null);
         
         const totalTickets = await getTotalTickets();
-        console.log('Total tickets:', totalTickets);
+
         
         if (totalTickets === 0) {
           setUserTickets([]);
@@ -46,11 +46,11 @@ const MyTickets = () => {
               }
             }
           } catch (error) {
-            console.log(`Error checking ticket ${tokenId}:`, error);
+
           }
         }
 
-        console.log('User tickets:', tickets);
+
         setUserTickets(tickets);
       } catch (error) {
         console.error('Error loading user tickets:', error);
@@ -65,18 +65,10 @@ const MyTickets = () => {
 
   const handleListForResale = async (tokenId) => {
     try {
-      console.log('Attempting to list ticket for resale:', tokenId);
-      console.log('Wallet address:', wallet);
-      
-      // Get ticket details for debugging
+      // Get ticket details for validation
       const ticket = await getTicket(tokenId);
       const owner = await getTicketOwner(tokenId);
       const existingListing = await getResaleListing(tokenId);
-      
-      console.log('Ticket details:', ticket);
-      console.log('Ticket owner:', owner);
-      console.log('Current wallet:', wallet);
-      console.log('Existing listing:', existingListing);
       
       // Check if user owns the ticket
       if (owner.toLowerCase() !== wallet.toLowerCase()) {
@@ -98,7 +90,7 @@ const MyTickets = () => {
         throw new Error('This ticket has reached the maximum number of resales');
       }
       
-      console.log('Pre-checks passed, calling contract...');
+
       await listTicketForResale(tokenId);
       
       alert('Ticket listed for resale successfully!');

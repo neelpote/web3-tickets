@@ -15,7 +15,7 @@ const Events = () => {
         setError(null);
         
         const totalEvents = await getTotalEvents();
-        console.log('Total events from blockchain:', totalEvents);
+
         
         if (totalEvents === 0) {
           setEvents([]);
@@ -32,7 +32,7 @@ const Events = () => {
           .map((event, index) => event ? { ...event, id: index } : null)
           .filter(event => event !== null);
 
-        console.log('Loaded events:', validEvents);
+
         setEvents(validEvents);
       } catch (error) {
         console.error('Error loading events:', error);

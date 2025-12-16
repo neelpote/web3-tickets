@@ -65,12 +65,7 @@ const CreateEvent = () => {
         throw new Error('Total tickets must be between 1 and 1000');
       }
 
-      console.log('Creating event with data:', {
-        ticketPrice,
-        totalTickets,
-        eventDate: eventDateTime,
-        maxResalePrice
-      });
+
 
       // Create event on blockchain
       const eventId = await createEvent({
@@ -80,7 +75,7 @@ const CreateEvent = () => {
         maxResalePrice
       });
 
-      console.log('Event created successfully with ID:', eventId);
+
       
       // Reset form
       setFormData({

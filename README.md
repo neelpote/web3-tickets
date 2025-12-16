@@ -106,7 +106,6 @@ src/
 │   └── index.js            # Page exports
 ├── contexts/                # React contexts
 │   ├── WalletContext.js    # Wallet & auth state
-│   ├── AppContext.js       # Global app state
 │   └── ContractContext.js  # Smart contract integration
 ├── services/                # Business logic
 │   ├── contractService.js  # Blockchain interactions

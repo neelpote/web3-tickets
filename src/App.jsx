@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { PrivyProvider } from '@privy-io/react-auth';
 import { ContractProvider } from './contexts/ContractContext';
 import { WalletProvider, useWallet } from './contexts/WalletContext';
-import { AppProvider } from './contexts/AppContext';
+
 
 // Components
 import { Navbar, Footer } from './components';
@@ -41,8 +41,7 @@ const AppContent = () => {
   return (
     <WalletProvider>
       <WalletContextWrapper>
-        <AppProvider>
-          <BrowserRouter>
+        <BrowserRouter>
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route path="/*" element={
@@ -63,7 +62,6 @@ const AppContent = () => {
               } />
             </Routes>
           </BrowserRouter>
-        </AppProvider>
       </WalletContextWrapper>
     </WalletProvider>
   );

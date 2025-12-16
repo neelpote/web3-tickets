@@ -82,12 +82,7 @@ export const ContractProvider = ({ children, wallet, authenticated, user }) => {
 
   // Contract interaction methods
   const createEvent = async (eventData) => {
-    console.log('CreateEvent called with:', {
-      contractService: !!contractService,
-      isVerified,
-      wallet,
-      eventData
-    });
+
 
     if (!contractService) {
       throw new Error('Contract service not ready. Please refresh the page and try again.');
@@ -96,7 +91,7 @@ export const ContractProvider = ({ children, wallet, authenticated, user }) => {
     // Note: Verification is no longer required for creating events
 
     try {
-      console.log('Creating event on blockchain...');
+
       const eventId = await contractService.createEvent(
         eventData.ticketPrice,
         eventData.totalTickets,
@@ -104,7 +99,7 @@ export const ContractProvider = ({ children, wallet, authenticated, user }) => {
         eventData.maxResalePrice
       );
       
-      console.log('Event created successfully with ID:', eventId);
+
       return eventId;
     } catch (error) {
       console.error('Error creating event:', error);

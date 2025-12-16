@@ -17,7 +17,7 @@ const Marketplace = () => {
         setError(null);
         
         const totalTickets = await getTotalTickets();
-        console.log('Total tickets:', totalTickets);
+
         
         if (totalTickets === 0) {
           setResaleListings([]);
@@ -44,11 +44,11 @@ const Marketplace = () => {
               }
             }
           } catch (error) {
-            console.log(`No listing for token ${tokenId}`);
+
           }
         }
 
-        console.log('Active resale listings:', listings);
+
         setResaleListings(listings);
       } catch (error) {
         console.error('Error loading resale listings:', error);

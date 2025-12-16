@@ -142,8 +142,6 @@ export const WalletProvider = ({ children }) => {
       authenticated,
       connectWallet: login,
       disconnectWallet: handleLogout, 
-      connecting: loading,
-      error: null,
       isVerified, 
       pendingWithdrawals,
       loading,
